@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
         copyEmailBtn.addEventListener('click', () => {
             const email = 'jrmelero@proton.me';
             navigator.clipboard.writeText(email).then(() => {
-                const currentLang = localStorage.getItem('portfolio-language') || 'es';
+                const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
                 let toastMsg = '¡Correo copiado al portapapeles!';
                 if (currentLang === 'en') toastMsg = 'Email copied to clipboard!';
                 if (currentLang === 'ca') toastMsg = 'Correu copiat al porta-retalls!';
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!pcbDiagram) return;
         
         const hVal = parseFloat(sliderHeight.value);
-        const currentLang = localStorage.getItem('portfolio-language') || 'es';
+        const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
         
         // Define translated labels for the layers (based on language)
         const labels = {
@@ -306,7 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Re-attach hover/click events to layers
         layers.forEach(layer => {
-            const info = layer.getAttribute('data-info');
+            const info = layer.getAttribute('data-info') === "undefined" ? layer.textContent.trim() : layer.getAttribute('data-info');
+            layer.tabIndex=0;
             const legendTarget = layer.getAttribute('data-legend');
             
             function highlightOn() {
@@ -340,6 +341,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             layer.addEventListener('mouseenter', highlightOn);
+            layer.addEventListener('focus', highlightOn);
+            layer.addEventListener('blur', highlightOff);
             layer.addEventListener('mouseleave', highlightOff);
             
             // Touch support for mobile devices
@@ -353,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const wVal = parseFloat(sliderWidth.value);
         const hVal = parseFloat(sliderHeight.value);
         const erVal = parseFloat(selectMaterial.value);
-        const currentLang = localStorage.getItem('portfolio-language') || 'es';
+        const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
 
         valWidthDisplay.textContent = `${wVal.toFixed(2)} mm`;
         valHeightDisplay.textContent = `${hVal.toFixed(2)} mm`;
@@ -379,7 +382,11 @@ document.addEventListener('DOMContentLoaded', () => {
             z0 = erFactor * Math.log(lnArg);
         }
         
-        if (z0 <= 0 || isNaN(z0)) z0 = 0;
+        if (z0 <= 0 || !Number.isFinite(z0)) {
+            impedanceDisplay.textContent='— Ω';
+            impedanceStatus.textContent=currentLang==='en'?'Outside the model range.':currentLang==='ca'?'Fora del rang del model.':'Fuera del rango del modelo.';
+            impedanceStatus.style.color='var(--text-muted)';renderStackup();return;
+        }
         
         // Update UI displays
         impedanceDisplay.innerHTML = `${z0.toFixed(1)} <span style="font-size: 1.5rem; font-weight: 500;">Ω</span>`;
@@ -428,6 +435,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (btnResetCalc) {
             btnResetCalc.addEventListener('click', () => {
+                currentLayers = 4;
+                tabButtons.forEach(b=>b.classList.toggle("active",b.dataset.layers==="4"));
                 sliderWidth.value = 0.35;
                 sliderHeight.value = 0.20;
                 selectMaterial.value = 4.2;
@@ -441,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const hVal = parseFloat(sliderHeight.value);
                 const erVal = parseFloat(selectMaterial.value);
                 const zDisplay = impedanceDisplay.textContent.trim();
-                const currentLang = localStorage.getItem('portfolio-language') || 'es';
+                const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
                 
                 let textToCopy = '';
                 if (currentLang === 'en') {
@@ -494,28 +503,10 @@ Impedancia característica (Z0): ${zDisplay}`;
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
-    if (filterButtons && projectCards) {
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filterValue = btn.getAttribute('data-filter');
-
-                projectCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filterValue === 'all' || category === filterValue) {
-                        card.style.display = 'block';
-                        setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 50);
-                    } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'scale(0.95)';
-                        setTimeout(() => { card.style.display = 'none'; }, 300);
-                    }
-                });
-            });
-        });
-    }
+    filterButtons.forEach(btn=>btn.addEventListener('click',()=>{
+        filterButtons.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
+        projectCards.forEach(card=>{card.hidden=btn.dataset.filter!=='all' && card.dataset.category!==btn.dataset.filter;});
+    }));
 
     // Modal data details separating Context, Contribution, Tools, Process, Result, Docs
     const projectData = {
@@ -529,7 +520,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Cálculos de trazas de potencia, ruteado multicapa con planos de masa térmica para disipar calor, simulación de sensado analógico y ensamble físico del battery pack.",
                 result: "Sistemas de baterías operativos integrados comercialmente por el departamento técnico.",
                 docs: "Documentación interna no publicada.",
-                visual: "Contenido visual pendiente de incorporación."
+                visual: ""
             },
             "p2": {
                 title: "Integración de telemetría y adquisición de datos CAN Bus",
@@ -540,7 +531,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Diseño de base de datos DBC de tramas del vehículo, implementación física de par trenzado diferencial, desarrollo de scripts CAPL orientados a señales y pruebas de validación con analizadores de hardware.",
                 result: "Red de telemetría estable evaluada con calificación sobresaliente en el TFG publicado en el repositorio de la universidad.",
                 docsLink: "https://hdl.handle.net/2117/446188",
-                visual: "Contenido visual pendiente de incorporación."
+                visual: ""
             },
             "p3": {
                 title: "Desarrollo y diseño de brazo robótico",
@@ -551,7 +542,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Diseño en CAD, cálculos de esfuerzo estructural y torque, simulación cinemática, preparación de archivos de fabricación y ensayos dinámicos en laboratorio.",
                 result: "Prototipo funcional entregado y validado en el cronograma científico de la fundación.",
                 docs: "Documentación interna no publicada.",
-                visual: "Contenido visual pendiente de incorporación."
+                visual: ""
             },
             "p4": {
                 title: "E3Team MotoStudent Electric: desarrollo técnico y coordinación",
@@ -601,7 +592,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Càlcul de pistes de potència, layout multicapa amb plans de dissipació tèrmica, simulació de sensat analògic i muntatge físic.",
                 result: "Sistemes de bateries funcionals integrats comercialment pel departament tècnic.",
                 docs: "Documentació interna no publicada.",
-                visual: "Contingut visual pendent d'incorporació."
+                visual: ""
             },
             "p2": {
                 title: "Integració de telemetria i adquisició de dades CAN Bus",
@@ -612,7 +603,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Definició del fitxer DBC de trames del vehicle, cablejat físic de parell trenat, programació de scripts CAPL i anàlisi de xarxa amb oscil·loscopi i analitzadors.",
                 result: "Xarxa de telemetria estable integrada en el prototip del vehicle.",
                 docsLink: "https://hdl.handle.net/2117/446188",
-                visual: "Contingut visual pendent d'incorporació."
+                visual: ""
             },
             "p3": {
                 title: "Desenvolupament i disseny de braç robòtic",
@@ -623,7 +614,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Modelatge CAD de components, simulacions d'esforços mecànics, impressió 3D de prototips ràpids i assajos experimentals.",
                 result: "Braç robòtic funcional entregat al laboratori de recerca de la fundació.",
                 docs: "Documentació interna no publicada.",
-                visual: "Contingut visual pendent d'incorporació."
+                visual: ""
             },
             "p4": {
                 title: "E3Team MotoStudent Electric: desenvolupament tècnic i coordinació",
@@ -673,7 +664,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Trace power calculations, multi-layer board layout using thermal copper planes, analog sensing simulations, and battery pack structural assembly.",
                 result: "Fully functional battery storage modules integrated commercially by the technical department.",
                 docs: "Internal documentation not published.",
-                visual: "Visual content pending incorporation."
+                visual: ""
             },
             "p2": {
                 title: "Telemetry Integration & CAN Bus Data Acquisition",
@@ -684,7 +675,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "Created custom vehicle DBC files, implemented twisted-pair network lines, wrote signal-oriented CAPL scripts, and ran hardware test analysis.",
                 result: "Telemetry communication architecture validated with honors in the thesis published in UPCommons.",
                 docsLink: "https://hdl.handle.net/2117/446188",
-                visual: "Visual content pending incorporation."
+                visual: ""
             },
             "p3": {
                 title: "Robotic Arm Design and Development",
@@ -695,7 +686,7 @@ Impedancia característica (Z0): ${zDisplay}`;
                 process: "SolidWorks design, structural stress and torque analysis, kinematic simulations, preparing CAM print files, and joint lab experiments.",
                 result: "Completed robot prototype successfully validated within the research schedule.",
                 docs: "Internal documentation not published.",
-                visual: "Visual content pending incorporation."
+                visual: ""
             },
             "p4": {
                 title: "E3Team MotoStudent Electric: Technical Development & Team Coordination",
@@ -737,6 +728,8 @@ Impedancia característica (Z0): ${zDisplay}`;
         }
     };
 
+    const additionalProjects = {"es": {"p5": {"title": "Controlador híbrido de energía", "subtitle": "STM32 · NB-IoT · MPPT · RS485", "context": "PCB para un display conectado con alimentación solar, red eléctrica y batería de respaldo.", "tools": "STM32 · NB-IoT · MPPT · RS485", "contribution": "Arquitectura y diseño de la PCB, integración de alimentación y conectividad.", "process": "Prototipo inicial con batería, variante solar MPPT, variante de red y versión híbrida. Atención a modos de bajo consumo y conectividad con displays LED y E-Ink.", "result": "Las placas de cliente fueron fabricadas, montadas y entregadas. Las imágenes son visualizaciones anonimizadas y retocadas; no fotografías de producción.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": "", "images": [{"src": "assets/controller-hybrid.webp", "caption_es": "Visualización 3D anonimizada — hybrid", "caption_en": "Anonymized 3D visualization — hybrid", "caption_ca": "Visualització 3D anonimitzada — hybrid"}, {"src": "assets/controller-battery.webp", "caption_es": "Visualización 3D anonimizada — battery", "caption_en": "Anonymized 3D visualization — battery", "caption_ca": "Visualització 3D anonimitzada — battery"}, {"src": "assets/controller-solar.webp", "caption_es": "Visualización 3D anonimizada — solar", "caption_en": "Anonymized 3D visualization — solar", "caption_ca": "Visualització 3D anonimitzada — solar"}, {"src": "assets/controller-mains.webp", "caption_es": "Visualización 3D anonimizada — mains", "caption_en": "Anonymized 3D visualization — mains", "caption_ca": "Visualització 3D anonimitzada — mains"}]}, "p6": {"title": "Placa industrial de entradas y salidas", "subtitle": "4 capas · RS485 · DFM", "context": "Diseño técnico de cuatro capas con E/S analógicas y digitales, aislamiento y RS485. No fabricado.", "tools": "4 capas · RS485 · DFM", "contribution": "Arquitectura de E/S, esquema, selección de componentes y layout de cuatro capas.", "process": "Distribución de alimentación, retornos de señal, separación de dominios y protecciones eléctricas.", "result": "Evaluación técnica de ingeniería. No se fabricó físicamente.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": "", "images": [{"src": "assets/industrial-io.webp", "caption_es": "Visualización 3D anonimizada — io", "caption_en": "Anonymized 3D visualization — io", "caption_ca": "Visualització 3D anonimitzada — io"}]}, "p7": {"title": "Investigación de memorias Flash", "subtitle": "CNM-IMB · Flash · MSc", "context": "TFM experimental en el CNM-IMB (CSIC) sobre detección de remanencia de datos en memorias encapsuladas.", "tools": "CNM-IMB · Flash · MSc", "contribution": "Desarrollo de metodología experimental de ingeniería inversa.", "process": "Preparación de muestras encapsuladas y caracterización física.", "result": "Trabajo de fin de máster; no se publican resultados experimentales ni detalles confidenciales.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": ""}}, "en": {"p5": {"title": "Hybrid energy controller", "subtitle": "STM32 · NB-IoT · MPPT · RS485", "context": "Connected display controller with solar, mains and battery backup.", "tools": "STM32 · NB-IoT · MPPT · RS485", "contribution": "PCB architecture and design, power and connectivity integration.", "process": "Initial battery-powered prototype followed by solar MPPT, mains and hybrid versions. Low-power modes and connectivity to LED and E-Ink displays.", "result": "Customer boards were manufactured, assembled and delivered. Images are anonymized, retouched design visualizations, not production photos.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": "", "images": [{"src": "assets/controller-hybrid.webp", "caption_es": "Visualización 3D anonimizada — hybrid", "caption_en": "Anonymized 3D visualization — hybrid", "caption_ca": "Visualització 3D anonimitzada — hybrid"}, {"src": "assets/controller-battery.webp", "caption_es": "Visualización 3D anonimizada — battery", "caption_en": "Anonymized 3D visualization — battery", "caption_ca": "Visualització 3D anonimitzada — battery"}, {"src": "assets/controller-solar.webp", "caption_es": "Visualización 3D anonimizada — solar", "caption_en": "Anonymized 3D visualization — solar", "caption_ca": "Visualització 3D anonimitzada — solar"}, {"src": "assets/controller-mains.webp", "caption_es": "Visualización 3D anonimizada — mains", "caption_en": "Anonymized 3D visualization — mains", "caption_ca": "Visualització 3D anonimitzada — mains"}]}, "p6": {"title": "Industrial I/O control board", "subtitle": "4 capas · RS485 · DFM", "context": "Four-layer engineering design with analog/digital I/O, isolation and RS485. Not manufactured.", "tools": "4 capas · RS485 · DFM", "contribution": "I/O architecture, schematics, component selection and four-layer layout.", "process": "Power distribution, signal returns, domain separation and electrical protection.", "result": "Engineering assessment. Not physically manufactured.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": "", "images": [{"src": "assets/industrial-io.webp", "caption_es": "Visualización 3D anonimizada — io", "caption_en": "Anonymized 3D visualization — io", "caption_ca": "Visualització 3D anonimitzada — io"}]}, "p7": {"title": "Flash memory research", "subtitle": "CNM-IMB · Flash · MSc", "context": "Experimental MSc thesis at CNM-IMB (CSIC) on data remanence detection in encapsulated Flash memories.", "tools": "CNM-IMB · Flash · MSc", "contribution": "Development of an experimental reverse-engineering methodology.", "process": "Preparation of encapsulated samples and physical characterization.", "result": "Master’s thesis; experimental results and confidential details are not published here.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": ""}}, "ca": {"p5": {"title": "Controlador híbrid d’energia", "subtitle": "STM32 · NB-IoT · MPPT · RS485", "context": "PCB per a un display connectat amb alimentació solar, xarxa i bateria.", "tools": "STM32 · NB-IoT · MPPT · RS485", "contribution": "Arquitectura i disseny de PCB, integració d’alimentació i connectivitat.", "process": "Prototip inicial amb bateria, variant solar MPPT, variant de xarxa i versió híbrida. Modes de baix consum i pantalles LED i E-Ink.", "result": "Les plaques de client es van fabricar, muntar i lliurar. Les imatges són visualitzacions anonimitzades i retocades, no fotografies de producció.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": "", "images": [{"src": "assets/controller-hybrid.webp", "caption_es": "Visualización 3D anonimizada — hybrid", "caption_en": "Anonymized 3D visualization — hybrid", "caption_ca": "Visualització 3D anonimitzada — hybrid"}, {"src": "assets/controller-battery.webp", "caption_es": "Visualización 3D anonimizada — battery", "caption_en": "Anonymized 3D visualization — battery", "caption_ca": "Visualització 3D anonimitzada — battery"}, {"src": "assets/controller-solar.webp", "caption_es": "Visualización 3D anonimizada — solar", "caption_en": "Anonymized 3D visualization — solar", "caption_ca": "Visualització 3D anonimitzada — solar"}, {"src": "assets/controller-mains.webp", "caption_es": "Visualización 3D anonimizada — mains", "caption_en": "Anonymized 3D visualization — mains", "caption_ca": "Visualització 3D anonimitzada — mains"}]}, "p6": {"title": "Placa industrial d’entrades i sortides", "subtitle": "4 capas · RS485 · DFM", "context": "Disseny tècnic de quatre capes amb E/S analògiques i digitals, aïllament i RS485. No fabricat.", "tools": "4 capas · RS485 · DFM", "contribution": "Arquitectura d’E/S, esquema, selecció de components i layout de quatre capes.", "process": "Distribució d’alimentació, retorns de senyal, separació de dominis i proteccions.", "result": "Avaluació tècnica d’enginyeria. No es va fabricar físicament.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": "", "images": [{"src": "assets/industrial-io.webp", "caption_es": "Visualización 3D anonimizada — io", "caption_en": "Anonymized 3D visualization — io", "caption_ca": "Visualització 3D anonimitzada — io"}]}, "p7": {"title": "Recerca de memòries Flash", "subtitle": "CNM-IMB · Flash · MSc", "context": "TFM experimental al CNM-IMB (CSIC) sobre detecció de romanència de dades en memòries encapsulades.", "tools": "CNM-IMB · Flash · MSc", "contribution": "Desenvolupament de metodologia experimental d’enginyeria inversa.", "process": "Preparació de mostres encapsulades i caracterització física.", "result": "Treball de fi de màster; no es publiquen resultats experimentals ni detalls confidencials.", "docsLink": "assets/Engineering_Portfolio.pdf", "visual": ""}}};
+    Object.keys(additionalProjects).forEach(l=>Object.assign(projectData[l],additionalProjects[l]));
     const projectModal = document.getElementById('project-modal');
     const modalBody = projectModal ? projectModal.querySelector('#modal-body-container') : null;
     const modalClose = projectModal ? projectModal.querySelector('#btn-close-modal') : null;
@@ -746,8 +739,8 @@ Impedancia característica (Z0): ${zDisplay}`;
         projectCards.forEach((card, index) => {
             card.addEventListener('click', () => {
                 activeTriggerElement = card;
-                const currentLang = localStorage.getItem('portfolio-language') || 'es';
-                const projKey = `p${index + 1}`;
+                const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
+                const projKey = card.dataset.project || `p${index + 1}`;
                 const data = projectData[currentLang][projKey];
 
                 if (!data) return;
@@ -804,18 +797,14 @@ Impedancia característica (Z0): ${zDisplay}`;
                                     const caption = img[`caption_${currentLang}`] || img.caption_es;
                                     return `
                                         <div class="gallery-item" style="display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03); padding: 8px; border-radius: 10px;">
-                                            <img src="${img.src}" alt="${caption}" style="width: 100%; border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; cursor: pointer; transition: transform 0.3s ease;" onclick="window.open('${img.src}', '_blank')">
+                                            <a href="${img.src}" target="_blank" rel="noopener"><img src="${img.src}" alt="${caption}" style="width: 100%; border-radius: 6px; aspect-ratio: 4/3; object-fit: contain;"></a>
                                             <span style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; font-style: italic; text-align: center; padding: 2px 4px;">${caption}</span>
                                         </div>
                                     `;
                                 }).join('')}
                             </div>
                         </div>
-                    ` : `
-                        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.1); text-align: center; color: var(--text-muted); font-size: 0.85rem; font-style: italic;">
-                            <i class="fa-solid fa-image"></i> ${data.visual}
-                        </div>
-                    `}
+                    ` : ""}
                 `;
 
                 projectModal.setAttribute('aria-hidden', 'false');
@@ -889,9 +878,10 @@ Impedancia característica (Z0): ${zDisplay}`;
         }
         
         btn.addEventListener('click', () => {
-            const currentLang = localStorage.getItem('portfolio-language') || 'es';
+            const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
             const isCollapsed = targetEl.classList.toggle('collapsed');
             if (isCollapsed) {
+                btn.setAttribute('aria-expanded',String(!isCollapsed));
                 if (currentLang === 'en') btn.textContent = 'View details';
                 else if (currentLang === 'ca') btn.textContent = 'Veure detalls';
                 else btn.textContent = 'Ver detalles';
@@ -906,11 +896,11 @@ Impedancia característica (Z0): ${zDisplay}`;
     // ==========================================
     // 7. BITÁCORA DINÁMICA (ENGINEERING LOG)
     // ==========================================
-    const blogContainer = document.getElementById('blog-posts-container');
+    const blogContainer = null;
     
     function loadBlogPosts() {
         if (!blogContainer) return;
-        const currentLang = localStorage.getItem('portfolio-language') || 'es';
+        const currentLang = (['es','en','ca'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'es');
         
         fetch('log_data.json')
             .then(res => res.json())
@@ -1473,6 +1463,8 @@ Impedancia característica (Z0): ${zDisplay}`;
         }
     };
 
+    const extraTranslations = {"es": {"render-caption": "Controlador híbrido · visualización 3D anonimizada", "hero-badge": "INGENIERÍA ELECTRÓNICA · BARCELONA", "hero-sub1": "Hardware que conecta ideas con productos.", "hero-sub2": "Diseño de PCB · Firmware embebido · Fabricación electrónica", "hero-desc": "Diseño sistemas electrónicos desde la arquitectura hasta el prototipo y la preparación para fabricación, con especial atención al bajo consumo, la gestión energética y las comunicaciones industriales.", "portfolio-pdf": "Portfolio PDF", "services-title": "Servicios de ingeniería", "services-sub": "Del diseño electrónico al montaje, con alcance y entregables definidos para cada proyecto.", "svc-hardware": "Diseño de hardware", "svc-desc-hardware": "Arquitectura, esquemas, selección de componentes, layout multicapa, revisión DFM y archivos de fabricación.", "svc-firmware": "Firmware y sistemas embebidos", "svc-desc-firmware": "STM32, C/C++, modos de bajo consumo, NB-IoT, RF y RS485/Modbus. Integración y puesta en marcha.", "svc-assembly": "Montaje y fabricación PCB", "svc-desc-assembly": "Montaje SMT pick-and-place y THT en España. Revisión de BOM, Gerber, archivos de posición y presupuesto según proyecto.", "svc-validation": "Validación y diagnóstico", "svc-desc-validation": "Pruebas funcionales, investigación de fallos, instrumentación y revisión de consideraciones EMC/EMI.", "service-cta": "Consultar un proyecto", "services-nav": "Servicios", "p5-title": "Controlador híbrido de energía", "p5-desc": "PCB para un display conectado con alimentación solar, red eléctrica y batería de respaldo.", "p6-title": "Placa industrial de entradas y salidas", "p6-desc": "Diseño técnico de cuatro capas con E/S analógicas y digitales, aislamiento y RS485. No fabricado.", "p7-title": "Investigación de memorias Flash", "p7-desc": "TFM experimental en el CNM-IMB (CSIC) sobre detección de remanencia de datos en memorias encapsuladas.", "filter-all": "Todos", "filter-hardware": "Hardware / PCB", "filter-embedded": "Embebidos", "filter-research": "Investigación", "filter-team": "Competición", "about-p1": "Soy ingeniero en Electrónica Industrial y Automática y máster en Ingeniería de Semiconductores y Diseño Microelectrónico por la UPC. Combino diseño electrónico, firmware, gestión energética, prototipado y coordinación de proyectos. Mi enfoque integra hardware y software desde el inicio: arquitectura, consumo, comunicaciones y viabilidad de fabricación.", "cnm-title": "Investigación en semiconductores (TFM)", "cnm-desc": "Metodología experimental de ingeniería inversa para detectar remanencia de datos en memorias Flash encapsuladas, con preparación de muestras y caracterización física.", "contact-direct": "Contacto directo", "save-contact": "Guardar contacto", "contact-grid-desc": "¿Tienes un diseño, un prototipo o una necesidad de fabricación? Cuéntame qué necesitas y revisamos el alcance de la colaboración.", "form-btn": "Abrir correo con el mensaje", "notes-title": "Notas técnicas", "notes-sub": "Apuntes de diseño y preparación para fabricación.", "note-dfm": "Antes de fabricar una PCB", "note-desc-dfm": "Revisa Gerber, taladros, BOM y archivos de posición. Comprueba orientación de componentes polarizados, huellas y tolerancias del fabricante antes de liberar la revisión.", "note-power": "Diseño de bajo consumo", "note-desc-power": "Mide la corriente en actividad y reposo, incluyendo reguladores y periféricos. Estima la autonomía con el ciclo real de trabajo y valida las transiciones de alimentación.", "note-signals": "Integridad de señal y retorno", "note-desc-signals": "Para interfaces rápidas, considera la impedancia, la continuidad del plano de referencia, el desacoplo y las discontinuidades. Contrasta el stackup con el fabricante.", "ohm-title": "Calculadora de ley de Ohm", "ohm-desc": "Introduce la tensión y resistencia para calcular corriente y potencia disipada."}, "en": {"render-caption": "Hybrid controller · anonymized 3D visualization", "hero-badge": "ELECTRONICS ENGINEERING · BARCELONA", "hero-sub1": "Hardware that turns ideas into products.", "hero-sub2": "PCB design · Embedded firmware · Electronics manufacturing", "hero-desc": "I develop electronic systems from architecture to prototype and manufacturing preparation, with a focus on low power, energy management and industrial communications.", "portfolio-pdf": "Portfolio PDF", "services-title": "Engineering services", "services-sub": "From circuit design to assembly, with scope and deliverables tailored to each project.", "svc-hardware": "Hardware design", "svc-desc-hardware": "Architecture, schematics, component selection, multilayer layout, DFM review and production files.", "svc-firmware": "Firmware & embedded systems", "svc-desc-firmware": "STM32, C/C++, low-power modes, NB-IoT, RF and RS485/Modbus. Integration and bring-up.", "svc-assembly": "PCB assembly & manufacturing", "svc-desc-assembly": "SMT pick-and-place and THT assembly in Spain. BOM, Gerber and placement file review and project-specific quotation.", "svc-validation": "Validation & debugging", "svc-desc-validation": "Functional testing, fault investigation, instrumentation and EMC/EMI design review.", "service-cta": "Discuss a project", "services-nav": "Services", "p5-title": "Hybrid energy controller", "p5-desc": "Connected display controller with solar, mains and battery backup.", "p6-title": "Industrial I/O control board", "p6-desc": "Four-layer engineering design with analog/digital I/O, isolation and RS485. Not manufactured.", "p7-title": "Flash memory research", "p7-desc": "Experimental MSc thesis at CNM-IMB (CSIC) on data remanence detection in encapsulated Flash memories.", "filter-all": "All", "filter-hardware": "Hardware / PCB", "filter-embedded": "Embedded", "filter-research": "Research", "filter-team": "Competition", "about-p1": "I hold a degree in Industrial Electronics and Automation Engineering and an MSc in Semiconductor Engineering and Microelectronic Design from UPC. I combine electronic design, firmware, energy management, prototyping and project coordination. My approach considers architecture, power, communications and manufacturability together.", "cnm-title": "Semiconductor research (MSc thesis)", "cnm-desc": "Experimental reverse-engineering methodology for detecting data remanence in encapsulated Flash memories, including sample preparation and physical characterization.", "contact-direct": "Direct contact", "save-contact": "Save contact", "contact-grid-desc": "Have a design, prototype or manufacturing requirement? Tell me what you need and we can review the scope of collaboration.", "form-btn": "Open email with message", "notes-title": "Technical notes", "notes-sub": "Design and manufacturing preparation notes.", "note-dfm": "Before manufacturing a PCB", "note-desc-dfm": "Review Gerbers, drills, BOM and placement files. Check polarized parts, footprints and manufacturer tolerances before release.", "note-power": "Low-power design", "note-desc-power": "Measure active and standby current, including regulators and peripherals. Estimate battery life using the real duty cycle and validate power transitions.", "note-signals": "Signal integrity & return paths", "note-desc-signals": "For fast interfaces, consider impedance, reference-plane continuity, decoupling and discontinuities. Confirm the stackup with the PCB manufacturer.", "ohm-title": "Ohm’s law calculator", "ohm-desc": "Enter voltage and resistance to calculate current and dissipated power."}, "ca": {"render-caption": "Controlador híbrid · visualització 3D anonimitzada", "hero-badge": "ENGINYERIA ELECTRÒNICA · BARCELONA", "hero-sub1": "Hardware que connecta idees amb productes.", "hero-sub2": "Disseny de PCB · Firmware encastat · Fabricació electrònica", "hero-desc": "Dissenyo sistemes electrònics des de l’arquitectura fins al prototip i la preparació per a fabricació, amb especial atenció al baix consum, la gestió energètica i les comunicacions industrials.", "portfolio-pdf": "Portafoli PDF", "services-title": "Serveis d’enginyeria", "services-sub": "Del disseny electrònic al muntatge, amb abast i lliurables definits per a cada projecte.", "svc-hardware": "Disseny de hardware", "svc-desc-hardware": "Arquitectura, esquemes, selecció de components, layout multicapa, revisió DFM i fitxers de fabricació.", "svc-firmware": "Firmware i sistemes encastats", "svc-desc-firmware": "STM32, C/C++, modes de baix consum, NB-IoT, RF i RS485/Modbus. Integració i posada en marxa.", "svc-assembly": "Muntatge i fabricació PCB", "svc-desc-assembly": "Muntatge SMT pick-and-place i THT a Espanya. Revisió de BOM, Gerber, fitxers de posició i pressupost segons projecte.", "svc-validation": "Validació i diagnòstic", "svc-desc-validation": "Proves funcionals, investigació d’avaries, instrumentació i revisió EMC/EMI.", "service-cta": "Consultar un projecte", "services-nav": "Serveis", "p5-title": "Controlador híbrid d’energia", "p5-desc": "PCB per a un display connectat amb alimentació solar, xarxa i bateria.", "p6-title": "Placa industrial d’entrades i sortides", "p6-desc": "Disseny tècnic de quatre capes amb E/S analògiques i digitals, aïllament i RS485. No fabricat.", "p7-title": "Recerca de memòries Flash", "p7-desc": "TFM experimental al CNM-IMB (CSIC) sobre detecció de romanència de dades en memòries encapsulades.", "filter-all": "Tots", "filter-hardware": "Hardware / PCB", "filter-embedded": "Encastats", "filter-research": "Recerca", "filter-team": "Competició", "about-p1": "Soc enginyer en Electrònica Industrial i Automàtica i màster en Enginyeria de Semiconductors i Disseny Microelectrònic per la UPC. Combino disseny electrònic, firmware, gestió energètica, prototipatge i coordinació de projectes. El meu enfocament integra arquitectura, consum, comunicacions i viabilitat de fabricació.", "cnm-title": "Recerca en semiconductors (TFM)", "cnm-desc": "Metodologia experimental d’enginyeria inversa per detectar romanència de dades en memòries Flash encapsulades, amb preparació de mostres i caracterització física.", "contact-direct": "Contacte directe", "save-contact": "Desar contacte", "contact-grid-desc": "Tens un disseny, un prototip o una necessitat de fabricació? Explica’m què necessites i revisem l’abast de la col·laboració.", "form-btn": "Obrir correu amb el missatge", "notes-title": "Notes tècniques", "notes-sub": "Apunts de disseny i preparació per a fabricació.", "note-dfm": "Abans de fabricar una PCB", "note-desc-dfm": "Revisa Gerber, trepants, BOM i fitxers de posició. Comprova l’orientació de components polaritzats, empremtes i toleràncies abans d’alliberar la revisió.", "note-power": "Disseny de baix consum", "note-desc-power": "Mesura el corrent en activitat i repòs, incloent reguladors i perifèrics. Estima l’autonomia amb el cicle real de treball i valida transicions.", "note-signals": "Integritat de senyal i retorn", "note-desc-signals": "Per a interfícies ràpides, considera impedància, continuïtat del pla de referència, desacoblament i discontinuïtats. Contrasta l’apilat amb el fabricant.", "ohm-title": "Calculadora de llei d’Ohm", "ohm-desc": "Introdueix la tensió i resistència per calcular el corrent i la potència dissipada."}};
+    Object.keys(extraTranslations).forEach(l=>Object.assign(uiTranslations[l],extraTranslations[l]));
     function translateUI(lang) {
         const data = uiTranslations[lang];
         if (!data) return;
@@ -1509,6 +1501,11 @@ Impedancia característica (Z0): ${zDisplay}`;
             }
         });
 
+        projectCards.forEach(card=>card.setAttribute('aria-label',card.querySelector('.project-title').textContent.trim()));
+        const layerLabel=lang==='en'?'Layers':lang==='ca'?'Capes':'Capas';
+        tabButtons.forEach(b=>b.textContent=b.dataset.layers+' '+layerLabel);
+        document.querySelectorAll('.calc-range-lbl').forEach((el,i)=>el.textContent=(lang==='en'?'Range':lang==='ca'?'Rang':'Rango')+': '+(i===0?'0.10–1.50 mm':'0.10–1.60 mm'));
+        const displayLbl=document.querySelector('.calc-display-lbl');if(displayLbl)displayLbl.textContent=lang==='en'?'Characteristic impedance (Z₀)':lang==='ca'?'Impedància característica (Z₀)':'Impedancia característica (Z₀)';
         // Translate profile picture alt dynamically (accessibility)
         const profileImg = document.querySelector('.profile-img');
         if (profileImg) {
@@ -1547,7 +1544,7 @@ Impedancia característica (Z0): ${zDisplay}`;
         });
 
         // Recalculate/Re-render PCB layers to show current language descriptions
-        renderStackup();
+        calculatePCB();
         
         // Reload blog posts to match language
         loadBlogPosts();
@@ -1632,6 +1629,9 @@ document.addEventListener('click', (e) => {
         });
     }
 
+    const ohmV=document.getElementById('ohm-voltage'),ohmR=document.getElementById('ohm-resistance');
+    function ohm(){const v=ohmV.valueAsNumber,r=ohmR.valueAsNumber,ok=Number.isFinite(v)&&Number.isFinite(r)&&v>=0&&r>0;document.getElementById('ohm-current').textContent=ok?(1000*v/r).toPrecision(4)+' mA':'—';document.getElementById('ohm-power').textContent=ok?(1000*v*v/r).toPrecision(4)+' mW':'—';}
+    [ohmV,ohmR].forEach(el=>el.addEventListener('input',ohm));ohm();
     // Load initial language preference
     const urlParams = new URLSearchParams(window.location.search);
     const urlLang = urlParams.get('lang');
