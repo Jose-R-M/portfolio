@@ -1,28 +1,20 @@
-# Portfolio profesional de Jose Rodríguez Melero
+# Portfolio profesional JRM — edición fiel al original
+Web estática compatible con GitHub Pages. Conserva el estilo original negro y dorado, la marca JRM, marco, portada, estructura y navegación. La nueva trama del fondo utiliza líneas técnicas CSS en lugar de la imagen generada por IA.
 
-Sitio estático para GitHub Pages. No requiere instalar dependencias ni compilar.
-
-## Vista previa local
-Extrae los archivos del ZIP y abre index.html. Para probar todas las funciones (incluida la copia al portapapeles), inicia un servidor local desde esta carpeta:
+## Ver la web
+Descomprime el ZIP y abre index.html. Para probar también el portapapeles en local:
 
     python -m http.server 8000
 
 Abre http://localhost:8000.
 
+## Añadir placas
+El archivo pcb-catalog.js contiene la lista BOARDS. Cada elemento define el identificador, nombre, categoría, estado verificable, imagen opcional, descripción y detalles técnicos en español, inglés y catalán. Copia una entrada, edita su contenido y añade la imagen correspondiente en assets/. La galería, filtros y ficha se actualizan automáticamente. No incluyas esquemas, documentación ni fotografías confidenciales sin autorización.
+
+- Hay cinco diseños con render de diseño extraídos del portfolio PDF y un temporizador en desarrollo sin imagen.
+- Los diseños de la familia de controladores se distinguen de la placa industrial evaluada y no fabricada.
+- El temporizador se presenta como en desarrollo, sin resultados de validación.
+- Los renders anonimizados/retocados no se presentan como fotografías reales.
+
 ## Publicación
-1. Guarda una copia de la versión actual de Jose-R-M/portfolio.
-2. Sustituye el contenido de la raíz del repositorio por el contenido de esta carpeta, conservando el archivo CNAME.
-3. Haz commit en la rama que publica GitHub Pages, normalmente main.
-4. Comprueba Settings > Pages y el dominio personalizado www.jrmelero.es.
-
-No se ha cambiado el dominio ni la configuración DNS y no se ha publicado automáticamente.
-
-## Contenido
-- Portada con una visualización 3D anonimizada de un diseño real, extraída del portfolio PDF del propietario.
-- Siete casos de estudio, fotografías MotoStudent, variantes de alimentación y notas técnicas.
-- Servicios de hardware, firmware, montaje SMT/THT y validación.
-- Calculadoras orientativas de microstrip y ley de Ohm.
-- Español, inglés y catalán; diseño responsive.
-- El formulario prepara un correo en el cliente de correo del visitante: no envía datos a un servidor.
-
-Los renders retocados no se presentan como fotografías. La placa industrial de E/S no se fabricó. Los detalles de clientes permanecen anonimizados. Antes de publicar, confirma que tienes autorización para difundir las imágenes y que tus datos de contacto y CV siguen vigentes.
+Guarda una copia del repositorio Jose-R-M/portfolio. Sustituye su contenido de raíz por los archivos del ZIP y confirma el commit en la rama que publica GitHub Pages. Conserva CNAME (www.jrmelero.es). No se ha modificado la web publicada ni DNS. Verifica antes de publicar información de contacto, CV, estados y autorización de imágenes. El formulario abre el cliente local de correo, no envía datos a un servidor.

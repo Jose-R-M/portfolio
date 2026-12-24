@@ -43,14 +43,23 @@
     }
     </script>
 <!-- FontAwesome para Iconos -->
-
 <!-- CSS Estilos -->
 <link href="styles.css" rel="stylesheet"/>
-</head>
+<link href="assets/fontawesome/css/all.min.css" rel="stylesheet"/></head>
 <body>
 <!-- SVG Circuit Lines (Fondo Decorativo en Laterales) -->
 <!-- Header & Nav -->
-<header>
+<div class="decor-circuit decor-left">
+<svg fill="none" height="2000" viewbox="0 0 80 2000" width="80" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 0 V300 L30 320 V700 L15 715 V1100 L30 1115 V1600 L10 1620 V2000" stroke="rgba(212,175,55,0.08)" stroke-width="2"></path>
+<path d="M40 0 V450 L20 470 V850 L35 865 V1300 L15 1315 V1750 L35 1765 V2000" stroke="rgba(212,175,55,0.05)" stroke-width="1.5"></path>
+</svg>
+</div><div class="decor-circuit decor-right">
+<svg fill="none" height="2000" viewbox="0 0 80 2000" width="80" xmlns="http://www.w3.org/2000/svg">
+<path d="M70 0 V300 L50 320 V700 L65 715 V1100 L50 1115 V1600 L70 1620 V2000" stroke="rgba(212,175,55,0.08)" stroke-width="2"></path>
+<path d="M40 0 V450 L60 470 V850 L45 865 V1300 L65 1315 V1750 L45 1765 V2000" stroke="rgba(212,175,55,0.05)" stroke-width="1.5"></path>
+</svg>
+</div><header>
 <div class="container nav-wrapper">
 <a aria-label="Volver arriba" class="logo" href="#">
 <!-- Logotipo JRM oficial cargado desde imagen assets/logo.png -->
@@ -64,14 +73,13 @@
 <li><a class="nav-link" data-translate="nav-experience" href="#experience">Trayectoria</a></li>
 <li><a class="nav-link" data-translate="nav-pcb" href="#pcb-tool">Calculadora PCB</a></li>
 <li><a class="nav-link" data-translate="nav-skills" href="#skills">Habilidades</a></li>
-<li id="nav-blog-li"><a class="nav-link" data-translate="notes-title" href="#blog">Notas técnicas</a></li>
 <li><a class="nav-link" data-translate="nav-contact" href="#contact">Contacto</a></li>
 <!-- Selector de Idioma Dinámico Dropdown -->
 <li class="lang-dropdown-li">
 <div class="lang-dropdown" id="lang-dropdown-wrapper">
 <button aria-controls="lang-dropdown-menu" aria-expanded="false" aria-haspopup="listbox" aria-label="Seleccionar idioma / Select language" class="lang-dropdown-trigger" id="lang-dropdown-trigger">
- <span id="current-lang-text">ES</span> 
- ▾</button>
+<i class="fa-solid fa-globe"></i> <span id="current-lang-text">ES</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 4px;"></i>
+</button>
 <ul aria-label="Idiomas disponibles" class="lang-dropdown-menu" id="lang-dropdown-menu" role="listbox">
 <li aria-selected="true" class="lang-dropdown-item active" data-lang="es" id="opt-es" role="option" tabindex="0">Español</li>
 <li aria-selected="false" class="lang-dropdown-item" data-lang="ca" id="opt-ca" role="option" tabindex="0">Català</li>
@@ -89,29 +97,111 @@
 </div>
 </header>
 <!-- Hero Section -->
-<section aria-label="Presentación" id="hero">
+<section aria-label="Presentación" id="hero"><div aria-hidden="true" class="hero-traces"><span class="trace-segment" style="--x:8.0%;--y:-5%;--dx:0.0;--dy:21.0;--alpha:0.100"></span><span class="trace-segment" style="--x:8.0%;--y:16.0%;--dx:8.0;--dy:10.0;--alpha:0.100"></span><span class="trace-segment" style="--x:16.0%;--y:26.0%;--dx:0.0;--dy:28.0;--alpha:0.100"></span><span class="trace-pad" style="left:16.0%;top:54%"></span><span class="trace-segment" style="--x:12.2%;--y:-5%;--dx:0.0;--dy:24.1;--alpha:0.125"></span><span class="trace-segment" style="--x:12.2%;--y:19.1%;--dx:8.55;--dy:10.0;--alpha:0.125"></span><span class="trace-segment" style="--x:20.75%;--y:29.1%;--dx:0.0;--dy:26.9;--alpha:0.125"></span><span class="trace-pad" style="left:20.75%;top:56%"></span><span class="trace-segment" style="--x:16.4%;--y:-5%;--dx:0.0;--dy:27.2;--alpha:0.150"></span><span class="trace-segment" style="--x:16.4%;--y:22.2%;--dx:9.100000000000001;--dy:10.000000000000004;--alpha:0.150"></span><span class="trace-segment" style="--x:25.5%;--y:32.2%;--dx:0.0;--dy:25.799999999999997;--alpha:0.150"></span><span class="trace-pad" style="left:25.5%;top:58%"></span><span class="trace-segment" style="--x:20.6%;--y:-5%;--dx:0.0;--dy:30.3;--alpha:0.175"></span><span class="trace-segment" style="--x:20.6%;--y:25.3%;--dx:9.649999999999999;--dy:9.999999999999996;--alpha:0.175"></span><span class="trace-segment" style="--x:30.25%;--y:35.3%;--dx:0.0;--dy:24.700000000000003;--alpha:0.175"></span><span class="trace-pad" style="left:30.25%;top:60%"></span><span class="trace-segment" style="--x:24.8%;--y:-5%;--dx:0.0;--dy:33.4;--alpha:0.100"></span><span class="trace-segment" style="--x:24.8%;--y:28.4%;--dx:10.2;--dy:10.0;--alpha:0.100"></span><span class="trace-segment" style="--x:35.0%;--y:38.4%;--dx:0.0;--dy:23.6;--alpha:0.100"></span><span class="trace-pad" style="left:35.0%;top:62%"></span><span class="trace-segment" style="--x:29.0%;--y:-5%;--dx:0.0;--dy:36.5;--alpha:0.125"></span><span class="trace-segment" style="--x:29.0%;--y:31.5%;--dx:10.75;--dy:10.0;--alpha:0.125"></span><span class="trace-segment" style="--x:39.75%;--y:41.5%;--dx:0.0;--dy:22.5;--alpha:0.125"></span><span class="trace-pad" style="left:39.75%;top:64%"></span><span class="trace-segment" style="--x:33.2%;--y:-5%;--dx:0.0;--dy:39.6;--alpha:0.150"></span><span class="trace-segment" style="--x:33.2%;--y:34.6%;--dx:11.299999999999997;--dy:10.0;--alpha:0.150"></span><span class="trace-segment" style="--x:44.5%;--y:44.6%;--dx:0.0;--dy:21.4;--alpha:0.150"></span><span class="trace-pad" style="left:44.5%;top:66%"></span><span class="trace-segment" style="--x:37.400000000000006%;--y:-5%;--dx:0.0;--dy:42.7;--alpha:0.175"></span><span class="trace-segment" style="--x:37.400000000000006%;--y:37.7%;--dx:11.850000000000001;--dy:10.0;--alpha:0.175"></span><span class="trace-segment" style="--x:49.25000000000001%;--y:47.7%;--dx:0.0;--dy:20.299999999999997;--alpha:0.175"></span><span class="trace-pad" style="left:49.25000000000001%;top:68%"></span><span class="trace-segment" style="--x:41.6%;--y:-5%;--dx:0.0;--dy:45.8;--alpha:0.100"></span><span class="trace-segment" style="--x:41.6%;--y:40.8%;--dx:12.399999999999999;--dy:10.0;--alpha:0.100"></span><span class="trace-segment" style="--x:54.0%;--y:50.8%;--dx:0.0;--dy:19.200000000000003;--alpha:0.100"></span><span class="trace-pad" style="left:54.0%;top:70%"></span><span class="trace-segment" style="--x:45.800000000000004%;--y:-5%;--dx:0.0;--dy:48.900000000000006;--alpha:0.125"></span><span class="trace-segment" style="--x:45.800000000000004%;--y:43.900000000000006%;--dx:12.950000000000003;--dy:10.0;--alpha:0.125"></span><span class="trace-segment" style="--x:58.75000000000001%;--y:53.900000000000006%;--dx:0.0;--dy:18.099999999999994;--alpha:0.125"></span><span class="trace-pad" style="left:58.75000000000001%;top:72%"></span><span class="trace-segment" style="--x:103%;--y:3.0%;--dx:-20.0;--dy:0.0;--alpha:0.150"></span><span class="trace-segment" style="--x:83.0%;--y:3.0%;--dx:-22.0;--dy:22.0;--alpha:0.150"></span><span class="trace-segment" style="--x:61.0%;--y:25.0%;--dx:0.0;--dy:66.0;--alpha:0.150"></span><span class="trace-pad" style="left:61.0%;top:91.0%"></span><span class="trace-segment" style="--x:103%;--y:8.0%;--dx:-22.0;--dy:0.0;--alpha:0.175"></span><span class="trace-segment" style="--x:81.0%;--y:8.0%;--dx:-20.6;--dy:22.0;--alpha:0.175"></span><span class="trace-segment" style="--x:60.4%;--y:30.0%;--dx:0.0;--dy:62.599999999999994;--alpha:0.175"></span><span class="trace-pad" style="left:60.4%;top:92.6%"></span><span class="trace-segment" style="--x:103%;--y:13.0%;--dx:-24.0;--dy:0.0;--alpha:0.100"></span><span class="trace-segment" style="--x:79.0%;--y:13.0%;--dx:-19.200000000000003;--dy:22.0;--alpha:0.100"></span><span class="trace-segment" style="--x:59.8%;--y:35.0%;--dx:0.0;--dy:59.2;--alpha:0.100"></span><span class="trace-pad" style="left:59.8%;top:94.2%"></span><span class="trace-segment" style="--x:103%;--y:18.0%;--dx:-26.0;--dy:0.0;--alpha:0.125"></span><span class="trace-segment" style="--x:77.0%;--y:18.0%;--dx:-17.799999999999997;--dy:22.0;--alpha:0.125"></span><span class="trace-segment" style="--x:59.2%;--y:40.0%;--dx:0.0;--dy:55.8;--alpha:0.125"></span><span class="trace-pad" style="left:59.2%;top:95.8%"></span><span class="trace-segment" style="--x:103%;--y:23.0%;--dx:-28.0;--dy:0.0;--alpha:0.150"></span><span class="trace-segment" style="--x:75.0%;--y:23.0%;--dx:-16.4;--dy:22.0;--alpha:0.150"></span><span class="trace-segment" style="--x:58.6%;--y:45.0%;--dx:0.0;--dy:52.400000000000006;--alpha:0.150"></span><span class="trace-pad" style="left:58.6%;top:97.4%"></span><span class="trace-segment" style="--x:103%;--y:28.0%;--dx:-30.0;--dy:0.0;--alpha:0.175"></span><span class="trace-segment" style="--x:73.0%;--y:28.0%;--dx:-15.0;--dy:22.0;--alpha:0.175"></span><span class="trace-segment" style="--x:58.0%;--y:50.0%;--dx:0.0;--dy:49.0;--alpha:0.175"></span><span class="trace-pad" style="left:58.0%;top:99.0%"></span><span class="trace-segment" style="--x:103%;--y:33.0%;--dx:-32.0;--dy:0.0;--alpha:0.100"></span><span class="trace-segment" style="--x:71.0%;--y:33.0%;--dx:-13.600000000000001;--dy:22.0;--alpha:0.100"></span><span class="trace-segment" style="--x:57.4%;--y:55.0%;--dx:0.0;--dy:45.599999999999994;--alpha:0.100"></span><span class="trace-pad" style="left:57.4%;top:100.6%"></span><span class="trace-segment" style="--x:103%;--y:38.0%;--dx:-34.0;--dy:0.0;--alpha:0.125"></span><span class="trace-segment" style="--x:69.0%;--y:38.0%;--dx:-12.200000000000003;--dy:22.0;--alpha:0.125"></span><span class="trace-segment" style="--x:56.8%;--y:60.0%;--dx:0.0;--dy:42.2;--alpha:0.125"></span><span class="trace-pad" style="left:56.8%;top:102.2%"></span><span class="trace-segment" style="--x:103%;--y:43.0%;--dx:-36.0;--dy:0.0;--alpha:0.150"></span><span class="trace-segment" style="--x:67.0%;--y:43.0%;--dx:-10.799999999999997;--dy:22.0;--alpha:0.150"></span><span class="trace-segment" style="--x:56.2%;--y:65.0%;--dx:0.0;--dy:38.8;--alpha:0.150"></span><span class="trace-pad" style="left:56.2%;top:103.8%"></span><span class="trace-segment" style="--x:103%;--y:48.0%;--dx:-38.0;--dy:0.0;--alpha:0.175"></span><span class="trace-segment" style="--x:65.0%;--y:48.0%;--dx:-9.399999999999999;--dy:22.0;--alpha:0.175"></span><span class="trace-segment" style="--x:55.6%;--y:70.0%;--dx:0.0;--dy:35.400000000000006;--alpha:0.175"></span><span class="trace-pad" style="left:55.6%;top:105.4%"></span><span class="trace-segment" style="--x:-3%;--y:67.0%;--dx:13.0;--dy:0.0;--alpha:0.100"></span><span class="trace-segment" style="--x:10.0%;--y:67.0%;--dx:18.0;--dy:-19.0;--alpha:0.100"></span><span class="trace-segment" style="--x:28.0%;--y:48.0%;--dx:11.0;--dy:0.0;--alpha:0.100"></span><span class="trace-pad" style="left:39.0%;top:48.0%"></span><span class="trace-segment" style="--x:-3%;--y:72.7%;--dx:15.1;--dy:0.0;--alpha:0.125"></span><span class="trace-segment" style="--x:12.1%;--y:72.7%;--dx:18.0;--dy:-19.0;--alpha:0.125"></span><span class="trace-segment" style="--x:30.1%;--y:53.7%;--dx:11.0;--dy:0.0;--alpha:0.125"></span><span class="trace-pad" style="left:41.1%;top:53.7%"></span><span class="trace-segment" style="--x:-3%;--y:78.4%;--dx:17.2;--dy:0.0;--alpha:0.150"></span><span class="trace-segment" style="--x:14.2%;--y:78.4%;--dx:18.000000000000004;--dy:-19.0;--alpha:0.150"></span><span class="trace-segment" style="--x:32.2%;--y:59.400000000000006%;--dx:11.0;--dy:0.0;--alpha:0.150"></span><span class="trace-pad" style="left:43.2%;top:59.400000000000006%"></span><span class="trace-segment" style="--x:-3%;--y:84.1%;--dx:19.3;--dy:0.0;--alpha:0.175"></span><span class="trace-segment" style="--x:16.3%;--y:84.1%;--dx:17.999999999999996;--dy:-19.0;--alpha:0.175"></span><span class="trace-segment" style="--x:34.3%;--y:65.1%;--dx:11.0;--dy:0.0;--alpha:0.175"></span><span class="trace-pad" style="left:45.3%;top:65.1%"></span><span class="trace-segment" style="--x:-3%;--y:89.8%;--dx:21.4;--dy:0.0;--alpha:0.100"></span><span class="trace-segment" style="--x:18.4%;--y:89.8%;--dx:18.0;--dy:-19.0;--alpha:0.100"></span><span class="trace-segment" style="--x:36.4%;--y:70.8%;--dx:11.0;--dy:0.0;--alpha:0.100"></span><span class="trace-pad" style="left:47.4%;top:70.8%"></span><span class="trace-segment" style="--x:-3%;--y:95.5%;--dx:23.5;--dy:0.0;--alpha:0.125"></span><span class="trace-segment" style="--x:20.5%;--y:95.5%;--dx:18.0;--dy:-19.0;--alpha:0.125"></span><span class="trace-segment" style="--x:38.5%;--y:76.5%;--dx:11.0;--dy:0.0;--alpha:0.125"></span><span class="trace-pad" style="left:49.5%;top:76.5%"></span><span class="trace-segment" style="--x:-3%;--y:101.2%;--dx:25.6;--dy:0.0;--alpha:0.150"></span><span class="trace-segment" style="--x:22.6%;--y:101.2%;--dx:18.0;--dy:-19.0;--alpha:0.150"></span><span class="trace-segment" style="--x:40.6%;--y:82.2%;--dx:11.0;--dy:0.0;--alpha:0.150"></span><span class="trace-pad" style="left:51.6%;top:82.2%"></span></div>
 <div class="container hero-grid">
 <div class="hero-content">
-<div class="badge" data-translate="hero-badge">INGENIERÍA ELECTRÓNICA · BARCELONA</div>
-<h1 class="hero-title">Jose Rodríguez Melero</h1>
+<div class="badge" data-translate="hero-badge">Hardware · Diseño de PCB · Sistemas embebidos</div>
+<h1 class="hero-title">Jose Rodríguez<br/>Melero</h1>
 <!-- Línea de circuito dorado con pad (estilo tarjeta de visita) -->
+<div class="hero-circuit-line"></div>
 <!-- Subtítulos de ingeniería (estilo tarjeta de visita) -->
 <div class="hero-subtitles">
-<h3 data-translate="hero-sub1">Hardware que conecta ideas con productos.</h3>
-<h3 data-translate="hero-sub2">Diseño de PCB · Firmware embebido · Fabricación electrónica</h3>
+<h3 data-translate="hero-sub1">Ingeniero en Electrónica Industrial y Automática</h3>
+<h3 data-translate="hero-sub2">Especializado en diseño de PCB, sistemas embebidos y microelectrónica</h3>
 </div>
-<p class="hero-desc" data-translate="hero-desc">Diseño sistemas electrónicos desde la arquitectura hasta el prototipo y la preparación para fabricación, con especial atención al bajo consumo, la gestión energética y las comunicaciones industriales.</p>
+<p class="hero-desc" data-translate="hero-desc">Ingeniero de hardware especializado en diseño de PCB, sistemas embebidos, comunicaciones CAN y microelectrónica. Mi experiencia combina desarrollo electrónico, sistemas de almacenamiento de energía y coordinación técnica de equipos de ingeniería.</p>
 <div class="btn-group">
 <a class="btn btn-primary" data-translate="hero-btn-projects" href="#projects"><i class="fa-solid fa-layer-group"></i> Ver proyectos</a>
 <a class="btn btn-secondary" data-translate="hero-btn-cv" download="" href="assets/Jose_Rodriguez_Melero_CV.pdf" id="link-cv"><i class="fa-solid fa-file-pdf"></i> Descargar CV</a>
-<a class="btn btn-secondary" href="assets/Engineering_Portfolio.pdf" rel="noopener" target="_blank"><span data-translate="portfolio-pdf">Portfolio PDF</span></a></div>
-<div aria-label="Redes y contacto" class="social-links">
+<a class="btn btn-secondary" data-translate="hero-btn-vcard" download="" href="assets/Jose_Rodriguez_Melero.vcf"><i class="fa-solid fa-address-card"></i> Guardar contacto</a>
+</div>
+<div class="social-links">
 <a aria-label="LinkedIn" class="social-btn" href="https://www.linkedin.com/in/jose-rodriguez-melero-94b6b1257/" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
 <a aria-label="GitHub" class="social-btn" href="https://github.com/jose-r-m" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i></a>
 <a aria-label="Email" class="social-btn" href="mailto:jrmelero@proton.me"><i class="fa-solid fa-envelope"></i></a>
 </div>
 </div>
-<figure class="hero-visual"><div class="render-panel"><div class="render-meta"><span>HARDWARE / PCB</span><span>3D DESIGN</span></div><img alt="Vista 3D anonimizada de una PCB de control híbrido" fetchpriority="high" height="659" src="assets/controller-hybrid.webp" width="1400"/><div class="render-base"><span>STM32 · NB-IoT · RS485</span><span>MPPT / AC / BAT</span></div></div><figcaption><span data-translate="render-caption">Controlador híbrido · visualización 3D anonimizada</span></figcaption></figure></div>
+<div class="hero-visual">
+<div class="pcb-visualizer">
+<div class="pcb-chip" style="background: none; border: none; box-shadow: none; padding: 0; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; position: relative;">
+<!-- SVG de Microchip QFP de alta densidad (40 pines) con pistas de cobre ruteadas -->
+<svg fill="none" height="160" style="position: absolute; z-index: 1;" viewbox="0 0 160 160" width="160" xmlns="http://www.w3.org/2000/svg">
+<!-- Cuerpo del Chip Silicio -->
+<rect fill="#121212" height="80" rx="10" stroke="#d4af37" stroke-width="4" style="filter: drop-shadow(0px 0px 10px rgba(212,175,55,0.45));" width="80" x="40" y="40"></rect>
+<!-- Indicador de Pin 1 (Punto de orientación) -->
+<circle cx="50" cy="50" fill="#d4af37" r="3.5"></circle>
+<!-- 10 Pines Superiores -->
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="46" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="53" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="60" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="67" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="74" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="83" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="90" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="97" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="104" y="24"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="111" y="24"></rect>
+<!-- 10 Pines Inferiores -->
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="46" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="53" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="60" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="67" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="74" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="83" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="90" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="97" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="104" y="120"></rect>
+<rect fill="#d4af37" height="16" rx="0.5" width="3" x="111" y="120"></rect>
+<!-- 10 Pines Izquierdos -->
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="46"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="53"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="60"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="67"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="74"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="83"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="90"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="97"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="104"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="24" y="111"></rect>
+<!-- 10 Pines Derechos -->
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="46"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="53"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="60"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="67"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="74"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="83"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="90"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="97"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="104"></rect>
+<rect fill="#d4af37" height="3" rx="0.5" width="16" x="120" y="111"></rect>
+<!-- Pistas de Cobre Ruteadas (Estilo Altium Designer a 45 grados) -->
+<path d="M47 24V14L37 4" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M60 24V18L52 10V4" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M74 24V10L64 0" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M97 24V14L107 4" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M111 24V8L119 0" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M47 136V146L37 156" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M60 136V142L52 150V156" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M74 136V150L64 160" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M97 136V146L107 156" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M111 136V152L119 160" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M24 47H14L4 37" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M24 60H18L10 52H4" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M24 74H10L0 64" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M24 97H14L4 107" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M24 111H8L0 119" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M136 47H146L156 37" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M136 60H142L150 52H156" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M136 74H150L160 64" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M136 97H146L156 107" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M136 111H152L160 119" opacity="0.5" stroke="#d4af37" stroke-linecap="round" stroke-width="1.2"></path>
+</svg>
+<!-- Logotipo JRM oficial superpuesto en el centro del chip -->
+<img alt="Logotipo JRM" src="assets/logo.png" style="width: 50px; height: 50px; object-fit: contain; position: absolute; z-index: 2; filter: drop-shadow(0px 0px 4px rgba(212,175,55,0.45));"/>
+</div>
+</div>
+</div>
+</div>
 </section>
 <!-- About Section -->
 <section id="about">
@@ -123,9 +213,9 @@
 <!-- Columna izquierda: texto profesional y tarjetas de especialidad -->
 <div class="about-content-left">
 <div class="about-text">
-<p data-translate="about-p1">Soy ingeniero en Electrónica Industrial y Automática y máster en Ingeniería de Semiconductores y Diseño Microelectrónico por la UPC. Combino diseño electrónico, firmware, gestión energética, prototipado y coordinación de proyectos. Mi enfoque integra hardware y software desde el inicio: arquitectura, consumo, comunicaciones y viabilidad de fabricación.</p>
+<p data-translate="about-p1">Ingeniero en Electrónica Industrial y Automática, especializado en diseño de PCB, sistemas embebidos y microelectrónica. Mi experiencia combina desarrollo de hardware, comunicaciones CAN, sistemas de almacenamiento de energía y coordinación técnica de equipos multidisciplinares.</p>
 </div>
-<div class="about-features">
+<div class="about-features" style="margin-top: 32px;">
 <div class="feature-card glass-card">
 <div class="feature-icon"><i class="fa-solid fa-microchip"></i></div>
 <div>
@@ -133,14 +223,14 @@
 <p data-translate="feature-hw-desc">Diseño de esquemas electrónicos, layout de PCB, prototipado, sistemas embebidos y formación en procesos de fabricación microelectrónica.</p>
 </div>
 </div>
-<div class="feature-card glass-card">
+<div class="feature-card glass-card" style="margin-top: 24px;">
 <div class="feature-icon"><i class="fa-solid fa-users-gear"></i></div>
 <div>
 <h4 data-translate="feature-mgmt-title">Dirección técnica y coordinación de equipos</h4>
 <p data-translate="feature-mgmt-desc">Planificación técnica, coordinación de equipos multidisciplinares, definición de roadmaps y aplicación de metodologías ágiles.</p>
 </div>
 </div>
-</div>
+<div class="feature-card glass-card" style="margin-top:24px"><div class="feature-icon"><i class="fa-solid fa-microchip"></i></div><div><h4 data-translate="about-fabrication-title">Fabricación y validación electrónica</h4><p data-translate="about-fabrication-desc">Diseño orientado a fabricación, montaje SMT/THT, puesta en marcha, pruebas funcionales y diagnóstico de fallos.</p><a class="inline-gold" data-translate="about-fabrication-link" href="#services">Ver servicios de ingeniería →</a></div></div></div>
 </div>
 <!-- Columna derecha: fotografía profesional -->
 <div class="about-content-right">
@@ -156,11 +246,10 @@
 <div class="container">
 <div class="section-header">
 <h2 class="section-title" data-translate="projects-title">Proyectos y casos de estudio</h2>
-</div>
+<div class="project-jump"><a class="btn btn-secondary" href="#pcb-catalog"><i class="fa-solid fa-microchip"></i> <span data-translate="catalog-title">Galería de diseños PCB</span></a><a class="btn btn-secondary" href="assets/Engineering_Portfolio.pdf" rel="noopener" target="_blank"><i class="fa-solid fa-file-pdf"></i> <span data-translate="portfolio-pdf">Portfolio PDF</span></a></div></div>
 <!-- Projects Grid -->
-<div aria-label="Filtrar proyectos" class="project-filter" role="group"><button aria-pressed="true" class="filter-btn active" data-filter="all"><span data-translate="filter-all">Todos</span></button><button aria-pressed="false" class="filter-btn" data-filter="hardware"><span data-translate="filter-hardware">Hardware / PCB</span></button><button aria-pressed="false" class="filter-btn" data-filter="embedded"><span data-translate="filter-embedded">Embebidos</span></button><button aria-pressed="false" class="filter-btn" data-filter="research"><span data-translate="filter-research">Investigación</span></button><button aria-pressed="false" class="filter-btn" data-filter="team"><span data-translate="filter-team">Competición</span></button></div><div class="projects-grid"><button aria-haspopup="dialog" aria-label="Controlador híbrido de energía" class="project-card glass-card" data-category="hardware" data-project="p5"><img alt="Controlador híbrido de energía" class="project-image render" loading="lazy" src="assets/controller-hybrid.webp"/><span class="project-content"><span class="project-title"><span data-translate="p5-title">Controlador híbrido de energía</span></span><span class="project-desc"><span data-translate="p5-desc">PCB para un display conectado con alimentación solar, red eléctrica y batería de respaldo.</span></span><span class="project-tags"><span>STM32 · NB-IoT · MPPT · RS485</span></span><span class="project-more" data-translate="proj1-more">Ver caso de estudio →</span></span></button><button aria-haspopup="dialog" aria-label="Placa industrial de entradas y salidas" class="project-card glass-card" data-category="hardware" data-project="p6"><img alt="Placa industrial de entradas y salidas" class="project-image render" loading="lazy" src="assets/industrial-io.webp"/><span class="project-content"><span class="project-title"><span data-translate="p6-title">Placa industrial de entradas y salidas</span></span><span class="project-desc"><span data-translate="p6-desc">Diseño técnico de cuatro capas con E/S analógicas y digitales, aislamiento y RS485. No fabricado.</span></span><span class="project-tags"><span>4 capas · RS485 · DFM</span></span><span class="project-more" data-translate="proj1-more">Ver caso de estudio →</span></span></button><button aria-haspopup="dialog" aria-label="Investigación de memorias Flash" class="project-card glass-card" data-category="research" data-project="p7"><div class="project-art"><span class="project-art-code">FLASH / R&amp;D</span><span>CNM-IMB · CSIC</span></div><span class="project-content"><span class="project-title"><span data-translate="p7-title">Investigación de memorias Flash</span></span><span class="project-desc"><span data-translate="p7-desc">TFM experimental en el CNM-IMB (CSIC) sobre detección de remanencia de datos en memorias encapsuladas.</span></span><span class="project-tags"><span>CNM-IMB · Flash · MSc</span></span><span class="project-more" data-translate="proj1-more">Ver caso de estudio →</span></span></button>
-<!-- Proyecto 1 -->
-<button aria-haspopup="dialog" aria-label="Diseño de PCB para sistemas de baterías LiFePO₄" class="project-card glass-card" data-category="hardware" data-project="p1"><div class="project-art"><span class="project-art-code">LiFePO₄ / BMS</span><span>Altium Designer · Proteus</span></div>
+<h3 class="subheading-gold" data-translate="case-heading">Casos de estudio</h3><div aria-label="Filtrar proyectos" class="project-filter" role="group"><button aria-pressed="true" class="filter-btn active" data-filter="all"><span data-translate="filter-all">Todos</span></button><button aria-pressed="false" class="filter-btn" data-filter="hardware"><span data-translate="filter-hardware">Hardware / PCB</span></button><button aria-pressed="false" class="filter-btn" data-filter="embedded"><span data-translate="filter-embedded">Embebidos</span></button><button aria-pressed="false" class="filter-btn" data-filter="research"><span data-translate="filter-research">Investigación</span></button><button aria-pressed="false" class="filter-btn" data-filter="team"><span data-translate="filter-team">Competición</span></button></div><div class="projects-grid"><button aria-haspopup="dialog" aria-label="Ver detalles del proyecto: Diseño de PCB para sistemas de baterías LiFePO₄" class="project-card glass-card" data-category="hardware" data-project="p1">
+<span class="project-badge" data-translate="proj1-badge">PCBs &amp; Hardware</span>
 <span class="project-content">
 <span class="project-title" data-translate="proj1-title">Diseño de PCB para sistemas de baterías LiFePO₄</span>
 <span class="project-desc" data-translate="proj1-desc">Diseño de circuitos electrónicos a medida para módulos de almacenamiento de energía industriales, desarrollando circuitos electrónicos asociados a módulos de baterías LiFePO₄ personalizados.</span>
@@ -173,9 +262,8 @@
 </span>
 <span class="project-more" data-translate="proj1-more">Ver caso de estudio <i class="fa-solid fa-arrow-right"></i></span>
 </span>
-</button>
-<!-- Proyecto 2 -->
-<button aria-haspopup="dialog" aria-label="Integración de telemetría y adquisición de datos CAN Bus" class="project-card glass-card" data-category="embedded" data-project="p2"><img alt="E3Team MotoStudent" class="project-image" loading="lazy" src="assets/motostudent_bike.jpg"/>
+</button><button aria-haspopup="dialog" aria-label="Ver detalles del proyecto: Integración de telemetría y adquisición de datos CAN Bus" class="project-card glass-card" data-category="embedded" data-project="p2">
+<span class="project-badge" data-translate="proj2-badge">Sistemas Embebidos</span>
 <span class="project-content">
 <span class="project-title" data-translate="proj2-title">Integración de telemetría y adquisición de datos CAN Bus</span>
 <span class="project-desc" data-translate="proj2-desc">Desarrollo y montaje de la red de comunicación interna del vehículo utilizando centralitas, BMS Orion e Inversores bajo protocolo CAN Bus.</span>
@@ -189,9 +277,8 @@
 </span>
 <span class="project-more" data-translate="proj2-more">Ver caso de estudio <i class="fa-solid fa-arrow-right"></i></span>
 </span>
-</button>
-<!-- Proyecto 3 -->
-<button aria-haspopup="dialog" aria-label="Desarrollo y diseño de brazo robótico" class="project-card glass-card" data-category="research" data-project="p3"><div class="project-art"><span class="project-art-code">CAD / R&amp;D</span><span>SolidWorks · 3D prototyping</span></div>
+</button><button aria-haspopup="dialog" aria-label="Ver detalles del proyecto: Desarrollo y diseño de brazo robótico" class="project-card glass-card" data-category="research" data-project="p3">
+<span class="project-badge" data-translate="proj3-badge">Mecánica &amp; Robótica</span>
 <span class="project-content">
 <span class="project-title" data-translate="proj3-title">Desarrollo y diseño de brazo robótico</span>
 <span class="project-desc" data-translate="proj3-desc">Diseño mecánico en 3D, cálculos estructurales e impresión/mecanizado de un brazo robótico de investigación.</span>
@@ -203,9 +290,8 @@
 </span>
 <span class="project-more" data-translate="proj3-more">Ver caso de estudio <i class="fa-solid fa-arrow-right"></i></span>
 </span>
-</button>
-<!-- Proyecto 4 -->
-<button aria-haspopup="dialog" aria-label="E3Team MotoStudent Electric: desarrollo técnico y coordinación del equipo" class="project-card glass-card" data-category="team" data-project="p4"><img alt="E3Team MotoStudent" class="project-image" loading="lazy" src="assets/motostudent_team.jpg"/>
+</button><button aria-haspopup="dialog" aria-label="Ver detalles del proyecto: E3Team MotoStudent Electric: desarrollo técnico y coordinación del equipo" class="project-card glass-card" data-category="team" data-project="p4">
+<span class="project-badge" data-translate="proj4-badge">Gestión &amp; Equipos</span>
 <span class="project-content">
 <span class="project-title" data-translate="proj4-title">E3Team MotoStudent Electric: desarrollo técnico y coordinación del equipo</span>
 <span class="project-desc" data-translate="proj4-desc">Coordinación técnica de un equipo de ingeniería multidisciplinar de más de 30 integrantes bajo metodologías ágiles.</span>
@@ -218,10 +304,14 @@
 </span>
 <span class="project-more" data-translate="proj4-more">Ver caso de estudio <i class="fa-solid fa-arrow-right"></i></span>
 </span>
-</button>
+</button><button aria-haspopup="dialog" aria-label="Controlador híbrido de energía" class="project-card glass-card" data-category="hardware" data-project="p5"><span class="project-badge" data-translate="proj1-badge">PCBs &amp; Hardware</span><span class="project-content"><span class="project-title"><span data-translate="p5-title">Controlador híbrido de energía</span></span><span class="project-desc"><span data-translate="p5-desc">PCB para un display conectado con alimentación solar, red eléctrica y batería de respaldo.</span></span><span class="project-tags"><span>STM32 · NB-IoT · MPPT · RS485</span></span><span class="project-more" data-translate="proj1-more">Ver caso de estudio →</span></span></button><button aria-haspopup="dialog" aria-label="Placa industrial de entradas y salidas" class="project-card glass-card" data-category="hardware" data-project="p6"><span class="project-badge" data-translate="proj1-badge">PCBs &amp; Hardware</span><span class="project-content"><span class="project-title"><span data-translate="p6-title">Placa industrial de entradas y salidas</span></span><span class="project-desc"><span data-translate="p6-desc">Diseño técnico de cuatro capas con E/S analógicas y digitales, aislamiento y RS485. No fabricado.</span></span><span class="project-tags"><span>4 capas · RS485 · DFM</span></span><span class="project-more" data-translate="proj1-more">Ver caso de estudio →</span></span></button><button aria-haspopup="dialog" aria-label="Investigación de memorias Flash" class="project-card glass-card" data-category="research" data-project="p7"><span class="project-badge" data-translate="catalog-research">Investigación</span><span class="project-content"><span class="project-title"><span data-translate="p7-title">Investigación de memorias Flash</span></span><span class="project-desc"><span data-translate="p7-desc">TFM experimental en el CNM-IMB (CSIC) sobre detección de remanencia de datos en memorias encapsuladas.</span></span><span class="project-tags"><span>CNM-IMB · Flash · MSc</span></span><span class="project-more" data-translate="proj1-more">Ver caso de estudio →</span></span></button>
+<!-- Proyecto 1 -->
+<!-- Proyecto 2 -->
+<!-- Proyecto 3 -->
+<!-- Proyecto 4 -->
+</div><div class="pcb-catalog" id="pcb-catalog"><div class="catalog-header"><h3 data-translate="catalog-title">Galería de diseños PCB</h3><p data-translate="catalog-intro">Diseños propios, variantes y prototipos. Abre cada placa para conocer su arquitectura y estado de desarrollo.</p></div><div aria-label="Filtrar placas" class="catalog-filters" id="catalog-filters" role="group"></div><div class="catalog-grid" id="catalog-grid"></div><p class="catalog-footnote" data-translate="catalog-note">Las imágenes son visualizaciones de diseño anonimizadas, no fotografías de las placas fabricadas. Los datos no públicos se mantienen reservados.</p></div><dialog aria-labelledby="pcb-detail-title" class="pcb-detail" id="pcb-detail"><div class="pcb-detail-inner"><button aria-label="Cerrar" class="pcb-detail-close" type="button">×</button><div id="pcb-detail-content"></div></div></dialog>
 </div>
-</div>
-</section><section id="services"><div class="container"><div class="section-header"><h2 class="section-title"><span data-translate="services-title">Servicios de ingeniería</span></h2><p><span data-translate="services-sub">Del diseño electrónico al montaje, con alcance y entregables definidos para cada proyecto.</span></p></div><div class="services-grid"><article class="service-card"><span class="service-number">01</span><h3><span data-translate="svc-hardware">Diseño de hardware</span></h3><p><span data-translate="svc-desc-hardware">Arquitectura, esquemas, selección de componentes, layout multicapa, revisión DFM y archivos de fabricación.</span></p></article><article class="service-card"><span class="service-number">02</span><h3><span data-translate="svc-firmware">Firmware y sistemas embebidos</span></h3><p><span data-translate="svc-desc-firmware">STM32, C/C++, modos de bajo consumo, NB-IoT, RF y RS485/Modbus. Integración y puesta en marcha.</span></p></article><article class="service-card"><span class="service-number">03</span><h3><span data-translate="svc-assembly">Montaje y fabricación PCB</span></h3><p><span data-translate="svc-desc-assembly">Montaje SMT pick-and-place y THT en España. Revisión de BOM, Gerber, archivos de posición y presupuesto según proyecto.</span></p></article><article class="service-card"><span class="service-number">04</span><h3><span data-translate="svc-validation">Validación y diagnóstico</span></h3><p><span data-translate="svc-desc-validation">Pruebas funcionales, investigación de fallos, instrumentación y revisión de consideraciones EMC/EMI.</span></p></article></div><a class="btn btn-primary" href="#contact"><span data-translate="service-cta">Consultar un proyecto</span> →</a></div></section>
+</section><section id="services"><div class="container"><div class="section-header"><h2 class="section-title"><span data-translate="services-title">Servicios de ingeniería</span></h2><p><span data-translate="services-sub">Del diseño electrónico al montaje, con alcance y entregables definidos para cada proyecto.</span></p></div><div class="services-grid"><article class="service-card"><h3><span data-translate="svc-hardware">Diseño de hardware</span></h3><p><span data-translate="svc-desc-hardware">Arquitectura, esquemas, selección de componentes, layout multicapa, revisión DFM y archivos de fabricación.</span></p></article><article class="service-card"><h3><span data-translate="svc-firmware">Firmware y sistemas embebidos</span></h3><p><span data-translate="svc-desc-firmware">STM32, C/C++, modos de bajo consumo, NB-IoT, RF y RS485/Modbus. Integración y puesta en marcha.</span></p></article><article class="service-card"><h3><span data-translate="svc-assembly">Montaje y fabricación PCB</span></h3><p><span data-translate="svc-desc-assembly">Montaje SMT pick-and-place y THT en España. Revisión de BOM, Gerber, archivos de posición y presupuesto según proyecto.</span></p></article><article class="service-card"><h3><span data-translate="svc-validation">Validación y diagnóstico</span></h3><p><span data-translate="svc-desc-validation">Pruebas funcionales, investigación de fallos, instrumentación y revisión de consideraciones EMC/EMI.</span></p></article></div><a class="btn btn-primary" href="#contact"><span data-translate="service-cta">Consultar un proyecto</span> →</a></div></section>
 <!-- Experience & Education Section -->
 <section id="experience">
 <div class="container">
@@ -304,7 +394,7 @@
 <!-- B. Formación académica -->
 <div class="trajectory-block">
 <h3 class="trajectory-block-title" data-translate="traj-academic-title"><i class="fa-solid fa-graduation-cap"></i> Formación académica</h3>
-<div class="timeline"><div class="timeline-item"><div class="timeline-content"><span class="timeline-company">CNM-IMB (CSIC)</span><h4 class="timeline-title"><span data-translate="cnm-title">Investigación en semiconductores (TFM)</span></h4><p class="timeline-desc"><span data-translate="cnm-desc">Metodología experimental de ingeniería inversa para detectar remanencia de datos en memorias Flash encapsuladas, con preparación de muestras y caracterización física.</span></p></div></div>
+<div class="timeline"><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-company">CNM-IMB (CSIC)</span><h4 class="timeline-title"><span data-translate="cnm-title">Investigación en semiconductores (TFM)</span></h4><p class="timeline-desc"><span data-translate="cnm-desc">Metodología experimental de ingeniería inversa para detectar remanencia de datos en memorias Flash encapsuladas, con preparación de muestras y caracterización física.</span></p></div></div>
 <!-- Master -->
 <div class="timeline-item">
 <div class="timeline-dot"></div>
@@ -413,11 +503,11 @@
 </section>
 <section class="section-gold-border" id="pcb-tool">
 <div class="container">
-<div class="section-header">
+<div class="section-header" style="margin-bottom: 40px;">
 <h2 class="section-title" data-translate="nav-pcb">Herramientas</h2>
 <p class="section-subtitle tool-subtitle" data-translate="pcb-section-desc">Herramientas y estimadores interactivos de ingeniería para desarrollo de hardware.</p>
 </div>
-<h3 class="tool-sub-title" data-translate="tool-title">Estimador de impedancia microstrip</h3>
+<h3 class="tool-sub-title" data-translate="tool-title" style="text-align: center; margin-bottom: 30px; font-size: 1.5rem; color: var(--accent-blue); font-family: var(--font-outfit); font-weight: 700;">Estimador de impedancia microstrip</h3>
 <div class="pcb-calculator-card glass-card">
 <div class="pcb-tool-grid">
 <!-- Calculator Controls (Left Column on Desktop, Top on Mobile) -->
@@ -463,7 +553,7 @@
 </div>
 <!-- Educational info block -->
 <div class="calc-education-block">
-<p data-translate="tool-edu-geom"><i class="fa-solid fa-circle-info"></i> <strong>Geometría:</strong> Microstrip en línea de transmisión (Capa exterior de cobre sobre un plano de referencia de GND continuo).</p>
+<p data-translate="tool-edu-geom"><i class="fa-solid fa-circle-info" style="color: var(--accent-cyan); margin-right: 6px;"></i> <strong>Geometría:</strong> Microstrip en línea de transmisión (Capa exterior de cobre sobre un plano de referencia de GND continuo).</p>
 <p data-translate="tool-edu-formula"><strong>Grosor de cobre fijo:</strong> 35 µm (1 oz). Altura dieléctrica (h) y permitividad relativa (εr) del sustrato.</p>
 <p data-translate="tool-edu-valid"><strong>Cálculo:</strong> Basado en el modelo analítico empírico para líneas de transmisión microstrip single-ended.</p>
 <p class="calc-disclaimer" data-translate="tool-edu-disclaimer">
@@ -483,10 +573,10 @@
 <!-- Renders layers dynamically via JS -->
 </div>
 <div class="stackup-legend">
-<span class="legend-item legend-copper"><i class="fa-solid fa-square"></i> <span data-translate="tool-legend-copper">Cobre / pistas y planos — 35 µm</span></span>
-<span class="legend-item legend-prepreg"><i class="fa-solid fa-square"></i> <span data-translate="tool-legend-prep">Dieléctrico prepreg — espesor controlado</span></span>
-<span class="legend-item legend-core"><i class="fa-solid fa-square"></i> <span data-translate="tool-legend-subs">Núcleo FR-4 / core — sustrato rígido</span></span>
-<span class="legend-item legend-gnd"><i class="fa-solid fa-square"></i> <span data-translate="tool-legend-gnd">Plano de referencia GND — retorno de señal</span></span>
+<span class="legend-item legend-copper"><i class="fa-solid fa-square" style="color: #d4af37; margin-right: 4px;"></i> <span data-translate="tool-legend-copper">Cobre / pistas y planos — 35 µm</span></span>
+<span class="legend-item legend-prepreg"><i class="fa-solid fa-square" style="color: #836e5f; margin-right: 4px;"></i> <span data-translate="tool-legend-prep">Dieléctrico prepreg — espesor controlado</span></span>
+<span class="legend-item legend-core"><i class="fa-solid fa-square" style="color: #10351b; margin-right: 4px;"></i> <span data-translate="tool-legend-subs">Núcleo FR-4 / core — sustrato rígido</span></span>
+<span class="legend-item legend-gnd"><i class="fa-solid fa-square" style="color: #d4af37; margin-right: 4px;"></i> <span data-translate="tool-legend-gnd">Plano de referencia GND — retorno de señal</span></span>
 </div>
 <!-- Permanent Calculation Explanation Box -->
 <div class="stackup-explanation" data-translate="tool-calc-explanation" id="stackup-calc-explanation">
@@ -499,7 +589,7 @@
 </div>
 </div>
 </div>
-<div class="extra-tool glass-card"><div><h3><span data-translate="ohm-title">Calculadora de ley de Ohm</span></h3><p><span data-translate="ohm-desc">Introduce la tensión y resistencia para calcular corriente y potencia disipada.</span></p></div><div class="ohm-inputs"><label>V (V)<input class="form-input" id="ohm-voltage" min="0" step="any" type="number" value="12"/></label><label>R (Ω)<input class="form-input" id="ohm-resistance" min="0.001" step="any" type="number" value="1000"/></label></div><div aria-live="polite" class="ohm-results"><div>I <strong id="ohm-current">12 mA</strong></div><div>P <strong id="ohm-power">144 mW</strong></div></div></div></div>
+<div class="extra-tool glass-card"><div><h3><span data-translate="ohm-title">Calculadora de ley de Ohm</span></h3><p><span data-translate="ohm-desc">Introduce la tensión y resistencia para calcular corriente y potencia disipada.</span></p></div><div class="ohm-inputs"><label>V (V)<input class="form-input" id="ohm-voltage" min="0" step="any" type="number" value="12"/></label><label>R (Ω)<input class="form-input" id="ohm-resistance" min="0.001" step="any" type="number" value="1000"/></label></div><div aria-live="polite" class="ohm-results"><div>I <strong id="ohm-current">12 mA</strong></div><div>P <strong id="ohm-power">144 mW</strong></div></div></div><p class="tools-notes-link"><a class="inline-gold" data-translate="tools-notes" href="#blog">Consultar notas técnicas →</a></p></div>
 </section>
 <!-- Skills Section -->
 <section id="skills">
@@ -571,7 +661,7 @@
 <h2 class="section-title" data-translate="contact-title">¿Hablamos?</h2>
 <p class="section-subtitle contact-subtitle" data-translate="contact-grid-desc">¿Tienes un diseño, un prototipo o una necesidad de fabricación? Cuéntame qué necesitas y revisamos el alcance de la colaboración.</p>
 </div>
-<div class="contact-grid"><div class="contact-direct"><h3><span data-translate="contact-direct">Contacto directo</span></h3><a href="mailto:jrmelero@proton.me">jrmelero@proton.me</a><a href="mailto:joserodriguezmelero03@gmail.com">joserodriguezmelero03@gmail.com</a><a href="https://www.linkedin.com/in/jose-rodriguez-melero-94b6b1257/" rel="noopener" target="_blank">LinkedIn ↗</a><a href="https://github.com/jose-r-m" rel="noopener" target="_blank">GitHub ↗</a><a download="" href="assets/Jose_Rodriguez_Melero.vcf"><span data-translate="save-contact">Guardar contacto</span> ↓</a></div><div class="contact-form-container">
+<div class="contact-form-container">
 <div class="glass-card">
 <form class="contact-form" id="contact-form-el">
 <div class="form-group">
@@ -597,7 +687,7 @@
                         </p>
 </form>
 </div>
-</div></div>
+</div><div class="contact-direct"><h3><span data-translate="contact-direct">Contacto directo</span></h3><a href="mailto:jrmelero@proton.me">jrmelero@proton.me</a><a href="mailto:joserodriguezmelero03@gmail.com">joserodriguezmelero03@gmail.com</a><a href="https://www.linkedin.com/in/jose-rodriguez-melero-94b6b1257/" rel="noopener" target="_blank">LinkedIn ↗</a><a href="https://github.com/jose-r-m" rel="noopener" target="_blank">GitHub ↗</a><a download="" href="assets/Jose_Rodriguez_Melero.vcf"><span data-translate="save-contact">Guardar contacto</span> ↓</a></div>
 </div>
 </section>
 <!-- Footer -->
@@ -622,6 +712,6 @@
 <!-- Toast Notification -->
 <div aria-live="polite" class="toast" role="alert"></div>
 <!-- JS Scripts -->
-<script src="script.js"></script>
+<script src="script.js"></script><script src="pcb-catalog.js"></script>
 </body>
 </html>
